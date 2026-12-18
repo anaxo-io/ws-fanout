@@ -119,11 +119,16 @@ impl std::fmt::Debug for HmacJwt {
 #[cfg(feature = "jwt")]
 impl HmacJwt {
     /// Validate tokens signed with `secret`.
+    ///
+    /// # Panics
+    ///
+    /// If `secret` is empty: any token signed with an empty key would pass.
     pub fn new(secret: &[u8]) -> Self {
         let mut validation = jsonwebtoken::Validation::new(jsonwebtoken::Algorithm::HS256);
         validation.set_required_spec_claims(&["exp", "sub"]);
         Self {
-            key: jsonwebtoken::DecodingKey::from_secret(secret),
+            key: jsonwebtoken::DecodingKey::from_secret(secret)
+                .expect("HmacJwt secret must not be empty"),
             validation,
         }
     }
@@ -184,7 +189,7 @@ mod tests {
         let token = encode(
             &Header::default(),
             &claims,
-            &EncodingKey::from_secret(secret),
+            &EncodingKey::from_secret(secret).unwrap(),
         )
         .unwrap();
 
@@ -194,5 +199,12 @@ mod tests {
         assert_eq!(c.get_str("tier"), Some("pro"));
         assert!(v.validate("garbage").is_err());
         assert!(HmacJwt::new(b"wrong").validate(&token).is_err());
+    }
+
+    #[cfg(feature = "jwt")]
+    #[test]
+    #[should_panic(expected = "must not be empty")]
+    fn hmac_jwt_rejects_empty_secret() {
+        HmacJwt::new(b"");
     }
 }
