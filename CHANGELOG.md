@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-18
+
 ### Changed
 
 - `jsonwebtoken` 11 → 12. Its `EncodingKey::from_secret` and `DecodingKey::from_secret`
@@ -150,7 +152,8 @@ Initial release.
 - The `outcry` feature's CI job is advisory while `outcry` is a private git dependency
   ([#3](https://github.com/anaxo-io/ws-fanout/issues/3)).
 
-[Unreleased]: https://github.com/anaxo-io/ws-fanout/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/anaxo-io/ws-fanout/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/anaxo-io/ws-fanout/releases/tag/v0.2.3
 [0.2.2]: https://github.com/anaxo-io/ws-fanout/releases/tag/v0.2.2
 [0.2.1]: https://github.com/anaxo-io/ws-fanout/releases/tag/v0.2.1
 [0.2.0]: https://github.com/anaxo-io/ws-fanout/releases/tag/v0.2.0
