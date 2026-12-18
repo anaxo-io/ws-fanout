@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `jsonwebtoken` 11 → 12. Its `EncodingKey::from_secret` and `DecodingKey::from_secret`
+  now return a `Result` and reject an empty secret, so `HmacJwt::new` now panics on an
+  empty secret. Under 11, an empty secret was accepted, so any token signed with an empty
+  key validated.
+
 ## [0.2.2] - 2026-09-19
 
 ### Fixed

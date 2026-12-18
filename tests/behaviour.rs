@@ -405,7 +405,7 @@ async fn hs256_jwt_is_accepted_and_subject_is_the_claim() {
     let token = encode(
         &Header::default(),
         &json!({"sub": "alice", "exp": exp, "tier": "pro"}),
-        &EncodingKey::from_secret(secret),
+        &EncodingKey::from_secret(secret).unwrap(),
     )
     .unwrap();
     let mut ws = connect(&s).await;
